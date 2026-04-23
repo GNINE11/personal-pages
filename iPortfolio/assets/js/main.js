@@ -226,4 +226,21 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  const themeBtn = document.getElementById('toggle-btn');
+
+  function applyTheme(isDark) {
+    document.body.classList.toggle('dark-theme', isDark);
+    if (themeBtn) themeBtn.textContent = isDark ? 'Claro' : 'Escuro';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark-theme'));
+    });
+  }
+
+  // Aplica tema salvo ao carregar
+  applyTheme(localStorage.getItem('theme') === 'dark');
+
 })();
